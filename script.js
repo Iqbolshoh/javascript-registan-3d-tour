@@ -41,6 +41,7 @@ function init() {
 
     // Camera
     camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+    fitCameraToAspect();
     camera.position.set(8, 6, 12);
     camera.lookAt(0, 0, 0);
 
@@ -215,10 +216,10 @@ function init() {
     const raycaster = new THREE.Raycaster();
     const mouse = new THREE.Vector2();
     
-    window.addEventListener('click', (event) => {
-        // Convert the mouse position to normalized device coordinates
-        mouse.x = (event.clientX / renderer.domElement.clientWidth) * 2 - 1;
-        mouse.y = -(event.clientY / renderer.domElement.clientHeight) * 2 + 1;
+    function pickMadrasah(clientX, clientY) {
+        // Convert the pointer position to normalized device coordinates
+        mouse.x = (clientX / renderer.domElement.clientWidth) * 2 - 1;
+        mouse.y = -(clientY / renderer.domElement.clientHeight) * 2 + 1;
         
         raycaster.setFromCamera(mouse, camera);
         
@@ -242,6 +243,33 @@ function init() {
                 showModal(clickedGroup.userData.name, clickedGroup.userData.desc);
             }
         }
+    }
+    
+    // Pick on the canvas only, with pointer events: clicks on the modal never
+    // reach the scene, taps work on touch screens (OrbitControls cancels the
+    // synthetic click there), and a camera drag is not treated as a click.
+    const canvas = renderer.domElement;
+    const pointerStart = { x: 0, y: 0 };
+    canvas.addEventListener('pointerdown', (event) => {
+        if (!event.isPrimary) return;
+        pointerStart.x = event.clientX;
+        pointerStart.y = event.clientY;
+    });
+    canvas.addEventListener('pointerup', (event) => {
+        if (!event.isPrimary) return;
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        const moved = Math.hypot(event.clientX - pointerStart.x, event.clientY - pointerStart.y);
+        if (moved > 6) return;
+        pickMadrasah(event.clientX, event.clientY);
+    });
+    
+    // Close the modal with Escape or a click on the dark backdrop
+    const modal = document.getElementById('modal');
+    modal.addEventListener('click', (event) => {
+        if (event.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeModal();
     });
     
     // Slowly rotate the stars
@@ -256,7 +284,7 @@ function init() {
     window.addEventListener('resize', onWindowResize, false);
     function onWindowResize() {
         camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
+        fitCameraToAspect();
         renderer.setSize(window.innerWidth, window.innerHeight);
     }
     
@@ -265,6 +293,21 @@ function init() {
     window.scene = scene;
     window.camera = camera;
     window.controls = controls;
+}
+
+// On portrait screens a fixed vertical FOV cuts the square off at the sides,
+// so widen it to keep about the same horizontal view as on a square screen.
+function fitCameraToAspect() {
+    const baseFov = 45;
+    const minAspect = 1.1;
+    if (camera.aspect >= minAspect) {
+        camera.fov = baseFov;
+    } else {
+        const halfFov = THREE.MathUtils.degToRad(baseFov / 2);
+        const fov = 2 * THREE.MathUtils.radToDeg(Math.atan(Math.tan(halfFov) * minAspect / camera.aspect));
+        camera.fov = Math.min(fov, 90);
+    }
+    camera.updateProjectionMatrix();
 }
 
 function animate() {

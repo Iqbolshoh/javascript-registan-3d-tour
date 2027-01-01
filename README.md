@@ -34,7 +34,7 @@ Plain **HTML, CSS and JavaScript** with Three.js from a CDN. No build step and n
 - ℹ️ **Info modal**: click a madrasah and a card shows its name, the year it was finished and a short history note.
 - 💡 **Five light sources** (ambient, a shadow-casting sun, fill, back and ground lights) and real-time shadows.
 - 🌌 **Night atmosphere**: exponential fog, 800 slowly rotating stars, a tiled ground with a golden grid and a fountain in the middle of the square.
-- 📐 **Resizes with the window**: the camera and renderer follow the browser size.
+- 📐 **Resizes with the window**: the renderer follows the browser size, and on portrait screens the field of view widens so all three madrasahs stay in view.
 - 🇺🇿 **Uzbek interface**: titles, hints and history notes are in Uzbek.
 
 ## 📸 Screenshots
@@ -57,16 +57,16 @@ Plain **HTML, CSS and JavaScript** with Three.js from a CDN. No build step and n
 
 ### 📱 Tablet and mobile
 
-| Tablet (820 px) | Mobile (390 px) |
-| :---: | :---: |
-| <img src="./screenshots/tablet.webp" alt="Tablet view" width="300"> | <img src="./screenshots/mobile.webp" alt="Mobile view" width="220"> |
+| Tablet (820 px) | Mobile (390 px) | Mobile info card |
+| :---: | :---: | :---: |
+| <img src="./screenshots/tablet.webp" alt="Tablet view" width="300"> | <img src="./screenshots/mobile.webp" alt="Mobile view" width="220"> | <img src="./screenshots/mobile-modal.webp" alt="Info card on mobile" width="220"> |
 
 ## 🎮 How to Use
 
 1. 🖱 **Rotate**: hold the left mouse button and drag.
 2. 🔍 **Zoom**: use the mouse wheel.
 3. ✋ **Pan**: hold the right mouse button and drag.
-4. 🏛 **Learn**: click a madrasah to open its info card, then press **Yopiş ✖** to close it.
+4. 🏛 **Learn**: click a madrasah (or tap it on a touch screen) to open its info card. Close it with **Yopiş ✖**, the Escape key or a click on the dark backdrop.
 
 ## 🚀 Getting Started
 
