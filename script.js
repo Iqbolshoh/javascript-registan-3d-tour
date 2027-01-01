@@ -5,22 +5,22 @@ let madrasahs = []; // 3 ta madrasa obyektlarini saqlash
 // Madrasa ma'lumotlari
 const madrasaData = [
     {
-        name: "Ulug'bek Madrasasi",
-        desc: "1420-yilda qurilgan. O'rta asrlarning eng buyuk astronomi Mirzo Ulug'bek tomonidan qurdirilgan. Bu madrasa Islom olamidagi eng qadimgi madrasalardan biri.",
+        name: "Uluğbek Madrasasi",
+        desc: "1420-yilda qurilgan. Örta asrlarning eng buyuk astronomi Mirzo Uluğbek tomonidan qurdirilgan. Bu madrasa Islom olamidagi eng qadimgi madrasalardan biri.",
         color: 0x3b82f6,
         year: 1420,
         position: { x: -3.5, z: 2 }
     },
     {
-        name: "Sherdor Madrasasi",
-        desc: "1636-yilda qurilgan. Nomi 'sherli' degan ma'noni anglatadi. Pesh tomonida quyoshga qarab borayotgan sher tasviri bor — bu Islom me'morchiligida nodir hodisa.",
+        name: "Şerdor Madrasasi",
+        desc: "1636-yilda qurilgan. Nomi 'şerli' degan ma'noni anglatadi. Peş tomonida quyoşga qarab borayotgan şer tasviri bor — bu Islom me'morçiligida nodir hodisa.",
         color: 0xfacc15,
         year: 1636,
         position: { x: 0, z: 2 }
     },
     {
         name: "Tilla-Qori Madrasasi",
-        desc: "1660-yilda qurilgan. 'Tilla-Qori' — tillo bilan qoplangan degan ma'noni anglatadi. Ichkaridagi masjid zarhal bilan bezatilgan.",
+        desc: "1660-yilda qurilgan. 'Tilla-Qori' — tillo bilan qoplangan degan ma'noni anglatadi. Içkaridagi masjid zarhal bilan bezatilgan.",
         color: 0xef4444,
         year: 1660,
         position: { x: 3.5, z: 2 }
