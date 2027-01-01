@@ -88,7 +88,7 @@ The VS Code **Live Server** extension works too.
 
 ## ✏️ Adding a Building
 
-Every madrasah comes from the `madrasaData` array in `script.js`. Add an object and it is built, placed and made clickable automatically:
+Every madrasah comes from the `madrasahData` array in `script.js`. Add an object and it is built, placed and made clickable automatically:
 
 ```js
 {
