@@ -106,6 +106,21 @@ body {
     }
 }
 
+/* Small screens: stack the two hints in the middle so they do not overlap */
+@media (max-width: 600px) {
+    .info-panel,
+    .instructions {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        white-space: nowrap;
+    }
+
+    .instructions {
+        bottom: 60px;
+    }
+}
+
 /* Modal */
 .modal {
     position: fixed;
@@ -121,12 +136,14 @@ body {
     justify-content: center;
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
     transition: all 0.3s ease;
 }
 
 .modal.active {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
 }
 
 .modal-content {
