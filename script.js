@@ -1,4 +1,4 @@
-// Three.js - 3D Samarqand Registon
+// Registan 3D Tour: a Three.js scene of the Registan square in Samarkand
 let scene, camera, renderer, controls;
 let madrasahs = []; // 3 ta madrasa obyektlarini saqlash
 
