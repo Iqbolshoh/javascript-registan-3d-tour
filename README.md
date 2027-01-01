@@ -1,171 +1,153 @@
-# 🕌 3D Registon — Samarqand Interaktiv Tajribasi
+# 🕌 Registan 3D Tour — Samarkand in Your Browser
 
-[![Three.js](https://img.shields.io/badge/Three.js-r128-black?style=for-the-badge&logo=three.js)](https://threejs.org/)
-[![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?style=for-the-badge&logo=javascript)](https://developer.mozilla.org/)
+An interactive **3D scene of the Registan square in Samarkand**, built with Three.js. 🏛 Three stylised madrasahs (**Ulugh Beg**, **Sher-Dor** and **Tilla-Kori**) stand on a tiled square under a starry night sky. Rotate the camera, zoom in and out, and click a building to read a short note about its history. ✨
 
-> **3D da Samarqandning qalbi — Registon maydoni**
+Plain **HTML, CSS and JavaScript** with Three.js from a CDN. No build step and no packages to install. ⚡
 
-## ✨ Live Demo
+<p align="left">
+  <img src="https://img.shields.io/badge/Three.js-r128-000000.svg?style=for-the-badge&logo=threedotjs&logoColor=white" alt="Three.js r128">
+  <img src="https://img.shields.io/badge/WebGL-990000.svg?style=for-the-badge&logo=webgl&logoColor=white" alt="WebGL">
+  <img src="https://img.shields.io/badge/JavaScript-%23F7DF1C.svg?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/HTML5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
+  <img src="https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge" alt="MIT License">
+</p>
 
-🔗 [View in Browser](https://your-username.github.io/3d-registon/)
+## 📚 Table of Contents
 
-## 🎯 Loyiha haqida
+- [✨ Features](#-features)
+- [📸 Screenshots](#-screenshots)
+- [🎮 How to Use](#-how-to-use)
+- [🚀 Getting Started](#-getting-started)
+- [✏️ Adding a Building](#️-adding-a-building)
+- [🗂 Structure](#-structure)
+- [🛠 Tech Stack](#-tech-stack)
+- [🤝 Contributing](#-contributing)
+- [📄 License](#-license)
+- [📬 Connect with Me](#-connect-with-me)
 
-Bu **interaktiv 3D tajriba** bo'lib, foydalanuvchi Samarqanddagi Registon maydonidagi uchta mashhur madrasani:
-- **Ulug'bek Madrasasi** (1420)
-- **Sherdor Madrasasi** (1636)
-- **Tilla-Qori Madrasasi** (1660)
+## ✨ Features
 
-ko'rish, aylantirish va ular haqida ma'lumot olish imkoniyatini beradi.
+- 🏛 **Three madrasahs** built from Three.js primitives: a main block, a golden dome with a finial, a front arch and two minarets with small domes each.
+- 🎨 **A colour per building**: blue for Ulugh Beg, gold for Sher-Dor and red for Tilla-Kori, with metallic, slightly glowing materials.
+- 🖱 **Orbit camera** (OrbitControls) with damping: drag to rotate, scroll to zoom, right-drag to pan.
+- ℹ️ **Info modal**: click a madrasah and a card shows its name, the year it was finished and a short history note.
+- 💡 **Five light sources** (ambient, a shadow-casting sun, fill, back and ground lights) and real-time shadows.
+- 🌌 **Night atmosphere**: exponential fog, 800 slowly rotating stars, a tiled ground with a golden grid and a fountain in the middle of the square.
+- 📐 **Resizes with the window**: the camera and renderer follow the browser size.
+- 🇺🇿 **Uzbek interface**: titles, hints and history notes are in Uzbek.
 
-## 🚀 Xususiyatlar
+## 📸 Screenshots
 
-| Xususiyat | Tavsif |
-|-----------|--------|
-| 🎮 **Orbit Controls** | Sichqoncha bilan aylantirish, zoom |
-| 🖱️ **Click Interaction** | Madrasalarni bossangiz ma'lumot chiqadi |
-| 🌟 **3D Animatsiya** | Yulduzlar, yorug'lik effektlari |
-| 🎨 **Realistik Materiallar** | Metal, gumbaz, zarhal detallar |
-| 📱 **Responsive** | Telefon va kompyuterda ishlaydi |
-| 🌙 **Atmosfera** | Tuman, yulduzlar, soyalar |
+### 🖥 Desktop
 
-## 🛠️ Texnologiyalar
+| Overview | Zoomed in |
+| :---: | :---: |
+| ![Overview of the square](./screenshots/overview.webp) | ![Zoomed in on the madrasahs](./screenshots/zoom.webp) |
 
-- **Three.js** — 3D rendering
-- **OrbitControls** — Kamera boshqaruvi
-- **HTML5/CSS3** — UI va modal oyna
-- **Vanilla JavaScript** — Interaktivlik
+| Camera rotated | Top view |
+| :---: | :---: |
+| ![Camera rotated around the square](./screenshots/orbit.webp) | ![Top view of the square](./screenshots/top-view.webp) |
 
-## 📂 Fayl tuzilmasi
+### ℹ️ Info modals
+
+| Ulugh Beg | Sher-Dor | Tilla-Kori |
+| :---: | :---: | :---: |
+| ![Ulugh Beg madrasah card](./screenshots/modal-ulugh-beg.webp) | ![Sher-Dor madrasah card](./screenshots/modal-sher-dor.webp) | ![Tilla-Kori madrasah card](./screenshots/modal-tilla-kori.webp) |
+
+### 📱 Tablet and mobile
+
+| Tablet (820 px) | Mobile (390 px) |
+| :---: | :---: |
+| <img src="./screenshots/tablet.webp" alt="Tablet view" width="300"> | <img src="./screenshots/mobile.webp" alt="Mobile view" width="220"> |
+
+## 🎮 How to Use
+
+1. 🖱 **Rotate**: hold the left mouse button and drag.
+2. 🔍 **Zoom**: use the mouse wheel.
+3. ✋ **Pan**: hold the right mouse button and drag.
+4. 🏛 **Learn**: click a madrasah to open its info card, then press **Yopish ✖** to close it.
+
+## 🚀 Getting Started
+
+You need a modern browser with WebGL and an internet connection (Three.js and OrbitControls load from a CDN).
+
 ```bash
-3d-registon/
-├── index.html # Asosiy struktura
-├── style.css # Stil va modal
-├── script.js # 3D logika
-└── README.md # Hujjat
+git clone https://github.com/Iqbolshoh/javascript-registan-3d-tour.git
+cd javascript-registan-3d-tour
 ```
 
-
-## 🚀 Ishga tushirish
-
-### Lokal kompyuterda
+Open `index.html` in the browser, or serve the folder locally:
 
 ```bash
-# 1. Papkani klonlash
-git clone https://github.com/Iqbolshoh/3d-registon.git
+python3 -m http.server 8000
+# then open http://localhost:8000
 ```
 
-## 2. Papkaga o'tish
-cd 3d-registon
+The VS Code **Live Server** extension works too.
 
-## 3. Live server bilan ochish (yoki index.html ni to'g'ridan-to'g'ri)
- VS Code da "Live Server" plaginini ishlating
+## ✏️ Adding a Building
 
-## Yangi madrasa qo'shish
+Every madrasah comes from the `madrasaData` array in `script.js`. Add an object and it is built, placed and made clickable automatically:
 
-script.js dagi madrasaData massiviga qo'shing:
-```bash
+```js
 {
-    name: "Yangi Madrasa",
-    desc: "Ma'lumot...",
-    color: 0x00ff00,
-    year: 2024,
-    position: { x: 7, z: 2 }
+    name: "New Madrasah",
+    desc: "A short history note...",
+    color: 0x22c55e,         // colour of the main block
+    year: 1700,
+    position: { x: 7, z: 2 } // place on the square
 }
 ```
 
-## 👨‍💻 Author
+## 🗂 Structure
 
-**Iqbolshoh Ilhomjonov**
+```text
+javascript-registan-3d-tour/
+├── index.html    # Page shell: title overlay, hints, modal, CDN scripts
+├── style.css     # Overlay, hint pills, modal and responsive sizes
+├── script.js     # Three.js scene, lights, madrasahs, stars, click picking
+├── screenshots/  # Images used in this README
+├── LICENSE
+└── README.md
+```
 
-🚀 Full-Stack Developer
+## 🛠 Tech Stack
 
-🌍 Uzbekistan, Samarqand
-
-🌐 https://iqbolshoh.uz/
-
-💼 Freelancer & Web Developer
-
-📈 4+ Years of Experience Building Modern Websites
-
----
-
-## ⭐ Support
-
-If you like this project, don't forget to leave a star ⭐ on GitHub. Your support helps motivate the development of more open-source projects.
-
-Thank you for visiting this repository!
-
-
-## 📜 License
-
-This project is open-source and available under the **MIT License**.
+- 🧊 **Three.js r128**: scene, camera, lights, meshes, shadows and raycasting
+- 🎥 **OrbitControls**: camera rotation, zoom and pan
+- ⚙️ **Vanilla JavaScript (ES6)**: scene setup and interaction
+- 🎨 **HTML5 / CSS3**: overlay, glassy hint pills and the animated modal
 
 ## 🤝 Contributing
 
-🎯 Contributions are welcome! If you have suggestions or want to enhance the project, feel free to fork the repository and submit a pull request.
+🎯 Contributions are welcome! Some ideas:
+
+- 🏗 More detailed models (iwans, tilework textures, real minaret proportions)
+- 🗺 The real layout of the square, with the madrasahs facing each other
+- 🌅 A day/night switch
+- 🌐 English and Russian versions of the texts
+
+Fork the repository, create a branch, commit your changes and open a pull request.
+
+## 📄 License
+
+This project is released under the [MIT License](./LICENSE).
 
 ## 📬 Connect with Me
 
-💬 I love meeting new people and discussing tech, business, and creative ideas. Let’s connect! You can reach me on these platforms:
+💬 I love meeting new people and discussing tech, business, and creative ideas. Let's connect! You can reach me on these platforms:
 
 <div align="center">
-  <table>
-    <tr>
-      <td>
-        <a href="https://iqbolshoh.uz" target="_blank">
-          <img src="https://img.icons8.com/color/48/domain.png" 
-               height="40" width="40" alt="Website" title="Website" />
-        </a>
-      </td>
-      <td>
-        <a href="mailto:iilhomjonov777@gmail.com" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/gmail.svg"
-               height="40" width="40" alt="Email" title="Email" />
-        </a>
-      </td>
-      <td>
-        <a href="https://github.com/iqbolshoh" target="_blank">
-          <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/github.svg"
-               height="40" width="40" alt="GitHub" title="GitHub" />
-        </a>
-      </td>
-      <td>
-        <a href="https://www.linkedin.com/in/iqbolshoh/" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/linkedin.svg"
-               height="40" width="40" alt="LinkedIn" title="LinkedIn" />
-        </a>
-      </td>
-      <td>
-        <a href="https://t.me/iqbolshoh_777" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/telegram.svg"
-               height="40" width="40" alt="Telegram" title="Telegram" />
-        </a>
-      </td>
-      <td>
-        <a href="https://wa.me/998997799333" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/whatsapp.svg"
-               height="40" width="40" alt="WhatsApp" title="WhatsApp" />
-        </a>
-      </td>
-      <td>
-        <a href="https://instagram.com/iqbolshoh_777" target="_blank">
-          <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg"
-               height="40" width="40" alt="Instagram" title="Instagram" />
-        </a>
-      </td>
-      <td>
-        <a href="https://x.com/iqbolshoh_777" target="_blank">
-          <img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white"
-               height="40" width="40" alt="X" title="X (Twitter)" />
-        </a>
-      </td>
-      <td>
-        <a href="https://www.youtube.com/@Iqbolshoh_777" target="_blank">
-          <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/youtube.svg"
-               height="40" width="40" alt="YouTube" title="YouTube" />
-        </a>
-      </td>
-    </tr>
-  </table>
+
+[![Website](https://img.shields.io/badge/Website-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://iqbolshoh.uz)
+[![Gmail](https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:iilhomjonov777@gmail.com)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/iqbolshoh)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/iqbolshoh)
+[![Telegram](https://img.shields.io/badge/Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/+998997799333)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/998997799333)
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/iqbolshoh.dev)
+[![X](https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/iqbolshoh_dev)
+[![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@iqbolshoh_dev)
+
 </div>
