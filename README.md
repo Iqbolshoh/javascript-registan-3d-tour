@@ -66,7 +66,7 @@ Plain **HTML, CSS and JavaScript** with Three.js from a CDN. No build step and n
 1. 🖱 **Rotate**: hold the left mouse button and drag.
 2. 🔍 **Zoom**: use the mouse wheel.
 3. ✋ **Pan**: hold the right mouse button and drag.
-4. 🏛 **Learn**: click a madrasah to open its info card, then press **Yopish ✖** to close it.
+4. 🏛 **Learn**: click a madrasah to open its info card, then press **Yopiş ✖** to close it.
 
 ## 🚀 Getting Started
 
