@@ -1,9 +1,9 @@
 // Registan 3D Tour: a Three.js scene of the Registan square in Samarkand
 let scene, camera, renderer, controls;
-let madrasahs = []; // 3 ta madrasa obyektlarini saqlash
+let madrasahs = []; // the three madrasah groups, used for click picking
 
-// Madrasa ma'lumotlari
-const madrasaData = [
+// Madrasah data: name, history note, colour, year and place on the square
+const madrasahData = [
     {
         name: "Uluğbek Madrasasi",
         desc: "1420-yilda qurilgan. Örta asrlarning eng buyuk astronomi Mirzo Uluğbek tomonidan qurdirilgan. Bu madrasa Islom olamidagi eng qadimgi madrasalardan biri.",
@@ -27,14 +27,14 @@ const madrasaData = [
     }
 ];
 
-// Sahifa yuklanganda
+// Build the scene once the page has loaded
 window.addEventListener('DOMContentLoaded', () => {
     init();
     animate();
 });
 
 function init() {
-    // Scene yaratish
+    // Scene
     scene = new THREE.Scene();
     scene.background = new THREE.Color(0x050b1a);
     scene.fog = new THREE.FogExp2(0x050b1a, 0.008);
@@ -62,12 +62,12 @@ function init() {
     controls.rotateSpeed = 1;
     controls.target.set(0, 1.5, 0);
 
-    // Yorug'liklar
+    // Lights
     // Ambient light
     const ambientLight = new THREE.AmbientLight(0x404060);
     scene.add(ambientLight);
     
-    // Asosiy yorug'lik (sun)
+    // Main light (sun)
     const dirLight = new THREE.DirectionalLight(0xfff5e6, 1.2);
     dirLight.position.set(5, 10, 7);
     dirLight.castShadow = true;
@@ -76,22 +76,22 @@ function init() {
     dirLight.shadow.mapSize.height = 1024;
     scene.add(dirLight);
     
-    // To'ldiruvchi yorug'lik
+    // Fill light
     const fillLight = new THREE.PointLight(0x445566, 0.5);
     fillLight.position.set(-2, 3, 4);
     scene.add(fillLight);
     
-    // Orqa yorug'lik (atmosfera)
+    // Back light (atmosphere)
     const backLight = new THREE.PointLight(0x8866ff, 0.3);
     backLight.position.set(0, 2, -5);
     scene.add(backLight);
     
-    // Yerdan aks etuvchi yorug'lik
+    // Light bounced from the ground
     const groundLight = new THREE.PointLight(0xfacc15, 0.2);
     groundLight.position.set(0, -1, 0);
     scene.add(groundLight);
 
-    // Zamin - kafel toshlar
+    // Ground: tiled stone square
     const groundGeometry = new THREE.PlaneGeometry(20, 20);
     const groundMaterial = new THREE.MeshStandardMaterial({ color: 0x8b7355, roughness: 0.7, metalness: 0.1 });
     const ground = new THREE.Mesh(groundGeometry, groundMaterial);
@@ -100,18 +100,18 @@ function init() {
     ground.receiveShadow = true;
     scene.add(ground);
     
-    // Kafel naqshlari uchun grid
+    // Grid for the tile pattern
     const gridHelper = new THREE.GridHelper(20, 20, 0xfacc15, 0xd4a574);
     gridHelper.position.y = -0.45;
     gridHelper.material.transparent = true;
     gridHelper.material.opacity = 0.3;
     scene.add(gridHelper);
 
-    // 3 ta madrasa yaratish
-    madrasaData.forEach((data, index) => {
+    // Build the three madrasahs
+    madrasahData.forEach((data, index) => {
         const group = new THREE.Group();
         
-        // Asosiy bino (kub shaklida)
+        // Main building (a box)
         const geometry = new THREE.BoxGeometry(2.2, 2.5, 2.2);
         const material = new THREE.MeshStandardMaterial({ 
             color: data.color, 
@@ -126,7 +126,7 @@ function init() {
         building.position.y = 1.25;
         group.add(building);
         
-        // Gumbaz (sfera)
+        // Dome (a sphere)
         const domeGeo = new THREE.SphereGeometry(0.9, 32, 32);
         const domeMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.8, roughness: 0.2 });
         const dome = new THREE.Mesh(domeGeo, domeMat);
@@ -134,14 +134,14 @@ function init() {
         dome.castShadow = true;
         group.add(dome);
         
-        // Gumbaz ustidagi hilol
+        // Finial on top of the dome
         const crescentGeo = new THREE.CylinderGeometry(0.15, 0.25, 0.4, 8);
         const crescentMat = new THREE.MeshStandardMaterial({ color: 0xffd700, metalness: 0.9 });
         const crescent = new THREE.Mesh(crescentGeo, crescentMat);
         crescent.position.y = 2.5 + 1.6;
         group.add(crescent);
         
-        // Pesh tomonidagi ark (torus yoki yarim doira)
+        // Front arch (half a torus)
         const archGeo = new THREE.TorusGeometry(0.7, 0.1, 16, 32, Math.PI);
         const archMat = new THREE.MeshStandardMaterial({ color: 0xffd700, metalness: 0.9 });
         const arch = new THREE.Mesh(archGeo, archMat);
@@ -150,7 +150,7 @@ function init() {
         arch.position.set(0, 1.4, 1.15);
         group.add(arch);
         
-        // Minorlar (yon tomonda)
+        // Minarets (at the back corners)
         const minaretGeo = new THREE.CylinderGeometry(0.35, 0.45, 2.2, 12);
         const minaretMat = new THREE.MeshStandardMaterial({ color: 0xc9a87c, metalness: 0.4 });
         
@@ -164,7 +164,7 @@ function init() {
         rightMinaret.castShadow = true;
         group.add(rightMinaret);
         
-        // Minor uchun kichik gumbaz
+        // Small domes on the minarets
         const miniDome = new THREE.SphereGeometry(0.35, 16, 16);
         const leftTop = new THREE.Mesh(miniDome, domeMat);
         leftTop.position.set(-1.2, 2.2, -1);
@@ -174,10 +174,10 @@ function init() {
         rightTop.position.set(1.2, 2.2, -1);
         group.add(rightTop);
         
-        // Joylashuv
+        // Placement
         group.position.set(data.position.x, -0.5, data.position.z);
         
-        // Custom ma'lumot qo'shish
+        // Data shown in the info modal
         group.userData = {
             name: data.name,
             desc: data.desc,
@@ -189,7 +189,7 @@ function init() {
         madrasahs.push(group);
     });
     
-    // Markaziy maydonga favvora
+    // Fountain in the middle of the square
     const fountainBase = new THREE.CylinderGeometry(1.2, 1.5, 0.3, 16);
     const fountainMat = new THREE.MeshStandardMaterial({ color: 0x6699cc, metalness: 0.6 });
     const fountain = new THREE.Mesh(fountainBase, fountainMat);
@@ -197,7 +197,7 @@ function init() {
     fountain.castShadow = true;
     scene.add(fountain);
     
-    // Yulduzlar (atmosfera)
+    // Stars (atmosphere)
     const starGeometry = new THREE.BufferGeometry();
     const starCount = 800;
     const starPositions = new Float32Array(starCount * 3);
@@ -211,25 +211,25 @@ function init() {
     const stars = new THREE.Points(starGeometry, starMaterial);
     scene.add(stars);
     
-    // Raycaster (bosishni aniqlash uchun)
+    // Raycaster (detects which madrasah was clicked)
     const raycaster = new THREE.Raycaster();
     const mouse = new THREE.Vector2();
     
     window.addEventListener('click', (event) => {
-        // Mouse koordinatalarini hisoblash
+        // Convert the mouse position to normalized device coordinates
         mouse.x = (event.clientX / renderer.domElement.clientWidth) * 2 - 1;
         mouse.y = -(event.clientY / renderer.domElement.clientHeight) * 2 + 1;
         
         raycaster.setFromCamera(mouse, camera);
         
-        // Madrasalar bilan kesishishni tekshirish
+        // Check for hits on the madrasahs
         const intersects = raycaster.intersectObjects(madrasahs, true);
         
         if (intersects.length > 0) {
             let clickedGroup = null;
             let obj = intersects[0].object;
             
-            // Groupni topish
+            // Walk up to the madrasah group
             while (obj.parent) {
                 if (madrasahs.includes(obj)) {
                     clickedGroup = obj;
@@ -244,7 +244,7 @@ function init() {
         }
     });
     
-    // Oddiy animatsiya uchun yulduzlar aylanishi
+    // Slowly rotate the stars
     function animateStars() {
         stars.rotation.y += 0.0005;
         stars.rotation.x += 0.0003;
@@ -260,7 +260,7 @@ function init() {
         renderer.setSize(window.innerWidth, window.innerHeight);
     }
     
-    // Globallarga saqlash
+    // Expose the main objects globally
     window.renderer = renderer;
     window.scene = scene;
     window.camera = camera;
